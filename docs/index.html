@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport">
+<title>小潮Team 手账雷达 · 开播 / 投稿 / 微博</title>
+<style>
+:root{
+  --ink:#3D3229;
+  --ink-2:#6E6053;
+  --ink-3:#9A8B7C;
+  --paper:#FFFDF6;
+  --line:rgba(61,50,41,.16);
+  --shadow:4px 4px 0 rgba(61,50,41,.16);
+  --shadow-s:2px 2px 0 rgba(61,50,41,.14);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+img{max-width:100%;height:auto;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(680px 340px at 8% -10%, #FDE8EF 0%, rgba(253,232,239,0) 70%),
+    radial-gradient(700px 360px at 96% -8%, #DDF0FA 0%, rgba(221,240,250,0) 68%),
+    radial-gradient(560px 320px at 52% 108%, #FFF4D8 0%, rgba(255,244,216,0) 70%),
+    #FBF7EE;
+  background-attachment:fixed;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+.paper{position:relative;max-width:1080px;margin:0 auto;padding:30px 22px 44px;}
+
+/* ---------- 页头 ---------- */
+header{position:relative;text-align:center;margin-bottom:20px;padding-top:10px;}
+header::before{
+  content:"";position:absolute;top:0;left:50%;width:84px;height:20px;
+  transform:translateX(-50%) rotate(-3.6deg);
+  background:rgba(201,174,245,.78);
+  border:1.5px solid rgba(61,50,41,.13);border-radius:3px;
+  box-shadow:2px 2px 0 rgba(61,50,41,.07);
+  pointer-events:none;
+}
+.kicker{
+  margin-top:6px;display:inline-flex;align-items:center;gap:7px;
+  font-size:10.5px;font-weight:900;letter-spacing:.14em;color:var(--ink-2);
+}
+.kdot{
+  width:8px;height:8px;border-radius:50%;flex:none;
+  background:linear-gradient(135deg,#FF9FC0,#C9AEF5);
+  border:1.5px solid rgba(61,50,41,.5);
+}
+h1{
+  margin:7px 0 5px;font-size:29px;line-height:1.16;letter-spacing:-.01em;font-weight:900;
+  text-shadow:2px 2px 0 rgba(255,255,255,.9);
+}
+.sub{margin:0;font-size:11.5px;color:var(--ink-3);font-weight:700;letter-spacing:.02em;}
+.sub b{color:var(--ink-2);}
+
+/* ---------- 导航标签 ---------- */
+.tabs{
+  display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;
+  margin:12px 0 0;padding:11px 2px 0;scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{
+  position:relative;flex:none;appearance:none;cursor:pointer;font-family:inherit;
+  font-size:13px;font-weight:800;letter-spacing:.01em;color:var(--ink-2);
+  background:#FFF9EC;border:2.5px solid var(--ink);border-bottom:none;
+  border-radius:11px 11px 0 0;padding:9px 16px 10px;margin-bottom:-2.5px;
+  box-shadow:2px -1px 0 rgba(61,50,41,.10);
+  transition:transform .14s,background .14s,color .14s;
+}
+.tab b{
+  display:inline-block;min-width:17px;margin-left:5px;padding:0 5px;
+  font-size:10.5px;line-height:16px;text-align:center;
+  border-radius:8px;background:rgba(61,50,41,.09);color:var(--ink-2);vertical-align:1px;
+}
+.tab:hover{background:#FFF3D9;}
+.tab.on{background:var(--paper);color:var(--ink);transform:translateY(-2px);box-shadow:0 -2px 0 rgba(61,50,41,.12);z-index:2;}
+.tab.on b{background:var(--ink);color:#FFF9EC;}
+/* 视频数做成未读角标 */
+.tab b.badge{
+  position:absolute;top:-8px;right:-7px;margin:0;
+  min-width:16px;height:16px;line-height:15px;padding:0 4px;
+  font-size:9.5px;font-variant-numeric:tabular-nums;
+  border:2px solid var(--paper);border-radius:9px;
+  background:#E03131;color:#fff;
+  box-shadow:1px 1px 0 rgba(142,27,27,.35);
+}
+.tab.on b.badge{background:#E03131;color:#fff;}
+.tab b.hot{background:#E03131;color:#fff;}
+.tab.on b.hot{background:#E03131;color:#fff;}
+.tab b.badge.zero{background:#CFC7B8;box-shadow:none;color:#fff;}
+
+/* ---------- 内容容器 ---------- */
+.board{
+  position:relative;background:var(--paper);
+  border:2.5px solid var(--ink);border-radius:0 13px 13px 13px;
+  box-shadow:var(--shadow);padding:16px;
+}
+
+/* ---------- 状态条 ---------- */
+.statusbar{
+  display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+  background:#FFFBEF;border:2px solid var(--ink);border-radius:11px;
+  padding:7px 8px 7px 13px;margin-bottom:14px;box-shadow:var(--shadow-s);
+}
+.sdot{width:9px;height:9px;border-radius:50%;flex:none;background:#7ECB93;border:1.5px solid rgba(61,50,41,.45);}
+.sdot.busy{background:#F5C451;animation:pulseDot 1s infinite;}
+.sdot.err{background:#F0796F;}
+@keyframes pulseDot{0%,100%{opacity:1;}50%{opacity:.35;}}
+#statText{font-size:11.5px;font-weight:800;letter-spacing:.01em;}
+.stat-live{color:#D22B2B;font-weight:900;}
+#statTime{font-size:10.5px;color:var(--ink-3);font-weight:700;margin-left:auto;padding-right:3px;}
+.sbtn{
+  appearance:none;cursor:pointer;font-family:inherit;font-size:11px;font-weight:800;color:var(--ink);
+  background:#fff;border:2px solid var(--ink);border-radius:9px;padding:5px 11px;
+  box-shadow:2px 2px 0 rgba(61,50,41,.13);transition:transform .12s,box-shadow .12s;
+}
+.sbtn:hover{transform:translate(1px,1px);box-shadow:1px 1px 0 rgba(61,50,41,.13);}
+
+/* ---------- 全员卡 ---------- */
+.pane{display:none;}
+.pane.show{display:block;}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.member{
+  position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:10px;
+  padding:12px 13px 12px 16px;border:2.5px solid var(--ink);border-radius:13px;
+  background:var(--cbg);box-shadow:var(--shadow-s);
+  transition:transform .15s,box-shadow .15s;
+}
+.member::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c);border-right:2px solid var(--ink);}
+.member:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 rgba(61,50,41,.18);}
+.m-hit{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit;min-width:0;}
+.avatar{
+  flex:none;width:44px;height:44px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;font-weight:900;color:#fff;background:var(--c);
+  border:2.5px solid var(--ink);box-shadow:1.5px 1.5px 0 rgba(61,50,41,.18);
+  text-shadow:0 1px 0 rgba(0,0,0,.14);
+}
+.m-top{min-width:0;flex:1;}
+.m-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.m-name{font-size:15.5px;font-weight:900;letter-spacing:-.01em;white-space:nowrap;}
+.m-role{
+  flex:none;font-size:9.5px;font-weight:800;letter-spacing:.03em;
+  color:var(--cd);background:#fff;border:1.6px solid var(--ink);border-radius:7px;padding:1px 5px;
+}
+.m-sub{display:flex;align-items:center;gap:5px;margin-top:3px;font-size:10.5px;color:var(--ink-3);font-weight:700;min-width:0;}
+.m-fans{flex:none;color:var(--ink-2);}
+.m-dot{flex:none;opacity:.5;}
+.m-latest{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;}
+.m-btns{display:flex;gap:7px;}
+.btn{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:4px;
+  text-decoration:none;font-size:11.5px;font-weight:800;letter-spacing:.01em;
+  color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:9px;padding:6px 8px;
+  box-shadow:2px 2px 0 rgba(61,50,41,.13);
+  transition:transform .12s,box-shadow .12s,background .12s;
+}
+.btn:hover{background:#FFF7E4;transform:translate(1px,1px);box-shadow:1px 1px 0 rgba(61,50,41,.13);}
+
+/* 队长通栏 */
+.member.is-lead{
+  grid-column:1/-1;flex-direction:row;align-items:center;gap:14px;
+  padding:13px 74px 13px 18px;flex-wrap:wrap;
+}
+.member.is-lead .m-hit{flex:1;min-width:180px;}
+.member.is-lead .avatar{width:52px;height:52px;font-size:20px;}
+.member.is-lead .m-name{font-size:17px;}
+.member.is-lead .m-btns{flex:none;width:280px;margin:0;}
+
+/* LIVE 徽章 */
+.live-badge{
+  position:absolute;top:8px;right:8px;z-index:4;
+  display:none;align-items:center;gap:4px;text-decoration:none;
+  font-size:10px;font-weight:900;letter-spacing:.1em;
+  color:#fff;background:#E03131;border:2px solid var(--ink);border-radius:8px;padding:3px 7px;
+  box-shadow:2px 2px 0 rgba(61,50,41,.22);pointer-events:auto;
+}
+.live-badge.show{display:inline-flex;animation:livePulse 1.5s infinite;}
+.live-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;animation:blink 1s infinite;}
+@keyframes livePulse{0%,100%{transform:scale(1);}50%{transform:scale(1.06);}}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.25;}}
+.member.is-live{border-color:#E03131;}
+.member.is-live::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(135deg,rgba(224,49,49,.055) 0 8px,transparent 8px 16px);
+}
+
+/* ---------- 开播列表 ---------- */
+.lrow{
+  position:relative;overflow:hidden;display:flex;align-items:center;gap:11px;
+  padding:11px 13px 11px 16px;border:2.5px solid var(--ink);border-radius:12px;
+  background:var(--cbg);box-shadow:var(--shadow-s);margin-bottom:9px;
+}
+.lrow::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c);border-right:2px solid var(--ink);}
+.lrow.is-live{border-color:#E03131;}
+.lrow .avatar{width:38px;height:38px;font-size:15px;}
+.l-mid{flex:1;min-width:0;}
+.l-name{font-size:14px;font-weight:900;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.pill{
+  font-size:9.5px;font-weight:900;letter-spacing:.03em;
+  border:1.6px solid var(--ink);border-radius:7px;padding:1px 6px;
+  background:#fff;color:var(--ink-3);
+}
+.pill.on{background:#E03131;color:#fff;border-color:#8E1B1B;}
+.pill.check{background:#FFF3D0;color:#8A6A12;}
+.pill.off{background:#F1EDE4;color:#8A8172;border-color:rgba(61,50,41,.30);}
+.pill.mute{background:#F7F4EC;color:#9A9182;border-color:rgba(61,50,41,.28);border-style:dashed;}
+.pill svg{display:none;}
+.l-title{
+  margin-top:2px;font-size:11px;color:var(--ink-3);font-weight:700;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.l-go{
+  flex:none;text-decoration:none;font-size:11px;font-weight:800;color:var(--ink);background:#fff;
+  border:2px solid var(--ink);border-radius:9px;padding:6px 11px;
+  box-shadow:2px 2px 0 rgba(61,50,41,.13);transition:transform .12s,box-shadow .12s;
+}
+.l-go:hover{transform:translate(1px,1px);box-shadow:1px 1px 0 rgba(61,50,41,.13);}
+/* 未开播：灰掉，不抢注意力 */
+.l-go.idle{
+  background:#F1EDE4;color:#9A9182;border-color:rgba(61,50,41,.30);
+  box-shadow:1px 1px 0 rgba(61,50,41,.07);font-weight:800;
+}
+.l-go.idle:hover{color:var(--ink-2);border-color:rgba(61,50,41,.55);}
+/* 开播：红底跳动 */
+.l-go.go{
+  background:#E03131;color:#fff;border-color:#8E1B1B;
+  box-shadow:3px 3px 0 rgba(142,27,27,.30);
+  animation:goBeat 1.15s ease-in-out infinite;
+}
+.l-go.go:hover{animation:none;transform:translate(1px,1px);box-shadow:2px 2px 0 rgba(142,27,27,.30);}
+@keyframes goBeat{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.07);}
+}
+@media (prefers-reduced-motion: reduce){
+  .l-go.go{animation:none;}
+  .live-badge.show{animation:none;}
+}
+
+/* ---------- 视频 ---------- */
+.vgroup{margin-bottom:18px;}
+.vgroup:last-child{margin-bottom:0;}
+.vg-head{display:flex;align-items:center;gap:8px;margin-bottom:9px;padding-bottom:7px;border-bottom:2px dashed var(--line);}
+.vg-head .avatar{width:26px;height:26px;font-size:12px;box-shadow:none;border-width:2px;}
+.vg-name{font-size:13px;font-weight:900;}
+.vg-more{margin-left:auto;text-decoration:none;font-size:10.5px;font-weight:800;color:var(--ink-2);border-bottom:1.5px solid var(--line);padding-bottom:1px;}
+.vg-more:hover{color:var(--ink);border-color:var(--ink);}
+.vgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;}
+.vcard{display:flex;flex-direction:column;gap:5px;min-width:0;}
+.v-cover{
+  position:relative;display:block;aspect-ratio:16/9;border-radius:9px;overflow:hidden;
+  border:2px solid var(--ink);background:#EFE9DE;box-shadow:2px 2px 0 rgba(61,50,41,.12);
+}
+.v-cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s;}
+.v-cover:hover img{transform:scale(1.05);}
+.v-dur{
+  position:absolute;right:4px;bottom:4px;font-size:9px;font-weight:800;color:#fff;
+  background:rgba(0,0,0,.68);border-radius:4px;padding:1px 4px;font-variant-numeric:tabular-nums;
+}
+.v-title{
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  font-size:11.5px;font-weight:800;line-height:1.38;color:var(--ink);text-decoration:none;
+}
+.v-title:hover{color:#B23A32;}
+.v-meta{font-size:9.5px;color:var(--ink-3);font-weight:700;font-variant-numeric:tabular-nums;}
+
+/* ---------- 微博 ---------- */
+.note-bar{
+  display:flex;gap:8px;align-items:flex-start;
+  background:#FFF6DA;border:2px solid var(--ink);border-radius:11px;
+  padding:9px 11px;margin-bottom:12px;
+  font-size:10.5px;line-height:1.55;color:var(--ink-2);font-weight:700;box-shadow:var(--shadow-s);
+}
+.note-bar b{color:var(--ink);}
+.wrow{
+  position:relative;overflow:hidden;display:flex;align-items:center;gap:11px;
+  padding:11px 13px 11px 16px;border:2.5px solid var(--ink);border-radius:12px;
+  background:var(--cbg);box-shadow:var(--shadow-s);margin-bottom:9px;
+}
+.wrow::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c);border-right:2px solid var(--ink);}
+.wrow .avatar{width:38px;height:38px;font-size:15px;}
+.w-mid{flex:1;min-width:0;}
+.w-name{font-size:14px;font-weight:900;}
+.w-handle{font-size:11px;color:var(--ink-3);font-weight:700;margin-top:1px;}
+
+/* ---------- 主题色 ---------- */
+.c1{--c:#FFC93C;--cd:#7A5A00;--cbg:#FFF6DC;}
+.c2{--c:#B79CE8;--cd:#4A3273;--cbg:#F3EDFC;}
+.c3{--c:#6FBCE8;--cd:#154C68;--cbg:#E6F3FB;}
+.c4{--c:#F0726B;--cd:#7C221D;--cbg:#FDE7E5;}
+.c5{--c:#5B7BC4;--cd:#1E3468;--cbg:#E8EEF9;}
+.c6{--c:#77C08B;--cd:#1D5230;--cbg:#E8F4EA;}
+.c7{--c:#B9B9C4;--cd:#4A4A55;--cbg:#F1F1F4;}
+.c1 .avatar,.c3 .avatar,.c6 .avatar,.c7 .avatar{color:#3A2E22;text-shadow:none;}
+
+/* ---------- 页脚 ---------- */
+.foot{
+  margin-top:16px;padding:12px 15px;
+  border:2px dashed rgba(61,50,41,.24);border-radius:11px;
+  background:rgba(255,255,255,.5);
+  font-size:10.5px;line-height:1.65;color:var(--ink-3);font-weight:700;
+}
+.foot b{color:var(--ink-2);}
+.foot .fl{display:block;}
+.foot .fl+.fl{margin-top:3px;}
+
+/* ---------- 提示气泡 ---------- */
+#toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,14px);
+  z-index:99;opacity:0;pointer-events:none;
+  background:var(--ink);color:#FFF9EC;font-size:12px;font-weight:800;
+  padding:9px 15px;border-radius:10px;box-shadow:3px 3px 0 rgba(61,50,41,.25);
+  transition:opacity .22s,transform .22s;max-width:86vw;text-align:center;
+}
+#toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* ---------- 断点 ---------- */
+@media(max-width:900px){ .vgrid{grid-template-columns:repeat(3,minmax(0,1fr));} }
+@media(max-width:680px){
+  .paper{padding:22px 13px 32px;}
+  h1{font-size:23px;}
+  .board{padding:12px;border-radius:0 11px 11px 11px;}
+  .team{grid-template-columns:1fr;}
+  .member.is-lead{flex-direction:column;align-items:stretch;padding:13px 13px 12px 16px;}
+  .member.is-lead .m-btns{width:100%;}
+  .vgrid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .v-title{font-size:11px;}
+  .tab{font-size:12px;padding:8px 12px 9px;}
+  #statTime{display:none;}
+  .l-title{display:none;}
+  .foot{font-size:10px;}
+}
+@media(max-width:420px){
+  .m-latest{display:none;}
+  .m-dot{display:none;}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;}
+}
+</style>
+</head>
+<body>
+<div class="paper">
+
+  <header>
+    <div class="kicker"><i class="kdot"></i>FAN RADAR · 小潮Team 专属</div>
+    <h1>小潮Team 手账雷达</h1>
+    <p class="sub"><b>7</b> 位成员 · 开播提醒 / 最新投稿 / 微博直达</p>
+  </header>
+
+  <nav aria-label="板块切换" class="tabs" id="tabs">
+    <button class="tab on" data-tab="all" type="button">全员<b>7</b></button>
+    <button class="tab" data-tab="live" type="button">开播<b id="tabLive">0</b></button>
+    <button class="tab" data-tab="video" type="button">视频<b class="badge zero" id="tabVideo">0</b></button>
+    <button class="tab" data-tab="weibo" type="button">微博</button>
+  </nav>
+
+  <main class="board">
+
+    <div class="statusbar">
+      <i class="sdot busy" id="statDot"></i>
+      <span id="statText">正在检测直播状态…</span>
+      <span id="statTime"></span>
+      <button class="sbtn" id="btnRefresh" type="button">立即检测</button>
+    </div>
+
+    <section class="pane show" data-pane="all">
+      <div class="team" id="teamGrid"></div>
+    </section>
+
+    <section class="pane" data-pane="live">
+      <div id="liveList"></div>
+    </section>
+
+    <section class="pane" data-pane="video">
+      <div id="videoBlocks"></div>
+    </section>
+
+    <section class="pane" data-pane="weibo">
+      <div class="note-bar">
+        <span>⚠️</span>
+        <span><b>微博正文读不到。</b>微博对未登录请求一律风控（432/403），任何纯网页都拿不到时间线。下面给的是<b>直达入口</b>，点开就是他们的主页；想自动抓取要本地通道（见页脚）。</span>
+      </div>
+      <div id="weiboList"></div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <span class="fl">· <b>数据来源</b>：GitHub Pages 静态展示版，数据为生成时的快照；实时开播/投稿请在本机运行 Flask 版（见 GitHub 仓库）。</span>
+    <span class="fl">· <b>更新时间</b>：<span id="footTime">—</span>。页面和 JSON 在同一个仓库，打开即用。</span>
+    <span class="fl">· <b>说明</b>：微博仍只做直达入口；视频每人展示最近 4 条。</span>
+    <span class="fl">· <b>源码</b>：<a href="https://github.com/Lee-2002235/team-radar">github.com/Lee-2002235/team-radar</a></span>
+  </footer>
+
+</div>
+
+<div id="toast"></div>
+
+<script id="seed-data" type="application/json">{"updated":1796210371,"team":[{"key":"xiaochao","name":"小潮院长","char":"潮","mid":5970160,"room":941330,"role":"队长","weibo":"小潮院长哈哈哈","fans":15752053,"face":"https://i1.hdslb.com/bfs/face/16420925b50153f99935c5415bddb2acecfea877.jpg","live":{"on":false,"title":"小潮院长（真人VS AI人）猜价王直播！","online":0,"area":"生活杂谈","cover":"https://i0.hdslb.com/bfs/live/new_room_cover/e5be9a7a561b75c906eab4dd14233c28bdb5cd56.jpg"},"videos":[{"bvid":"BV1ZVxf6ZENs","title":"你在瞎说什么东西啊……","cover":"https://i2.hdslb.com/bfs/archive/3710cdb36c19165f55a2d7b58810952872fc48ef.jpg","pubdate":1793871000,"play":8320422,"duration":"27:14"},{"bvid":"BV15YxH6nEku","title":"超级大烂活","cover":"https://i1.hdslb.com/bfs/archive/73e1875ff7458cfaf25c3e58c10c8168bb424c60.jpg","pubdate":1793505600,"play":10107854,"duration":"8:54"},{"bvid":"BV1t6ex66EKs","title":"烂烂烂烂烂烂活","cover":"https://i0.hdslb.com/bfs/archive/02275862de9ed4b5230c6d087e6a938a44043be8.jpg","pubdate":1789538300,"play":16851442,"duration":"6:44"},{"bvid":"BV1gLhK6LEcb","title":"贱谍过家家（8）","cover":"https://i0.hdslb.com/bfs/archive/d24d1d403d105d8d6cffc370f59bb22c063d323b.jpg","pubdate":1787587200,"play":11932159,"duration":"26:6"}]},{"key":"gaosi","name":"高斯Goh","char":"高","mid":3913194,"room":8559766,"role":"桌游区","weibo":"斯goh","fans":5585347,"face":"https://i0.hdslb.com/bfs/face/d4c65b5c6be3f9d845c15401173f98b130728851.jpg","live":{"on":false,"title":"【高斯】小潮院长让我别输","online":0,"area":"三角洲行动","cover":"https://i0.hdslb.com/bfs/live/new_room_cover/e5265c3f195e6621f75fd66668d338166c71c79a.jpg"},"videos":[{"bvid":"BV1TnxT6AEes","title":"00后人均有3000元？！！！","cover":"https://i2.hdslb.com/bfs/archive/5e260a0901853cfaa39bf0de7588bb668956a3b4.jpg","pubdate":1793095209,"play":1592085,"duration":"9:17"},{"bvid":"BV1KFtr6aEoc","title":"出界就死（2）","cover":"https://i0.hdslb.com/bfs/archive/fb8ca56b13e58e928fc63a2965064a40588701d4.jpg","pubdate":1788775200,"play":5373950,"duration":"21:38"},{"bvid":"BV1qpd1B8E37","title":"回头就死！！！！","cover":"https://i0.hdslb.com/bfs/archive/e6ae42b6a25762c4ded69ec54ae010192d71cbd3.jpg","pubdate":1776830400,"play":2982653,"duration":"21:13"},{"bvid":"BV1HddAYtEyo","title":"骗！！！！！！！！！！！","cover":"https://i1.hdslb.com/bfs/archive/49396231fa938a18e6af9f09aa1077cd7d60c170.jpg","pubdate":1744182137,"play":4836329,"duration":"26:59"}]},{"key":"haihuang","name":"杜海皇","char":"皇","mid":178029850,"room":9090802,"role":"测评区","weibo":"杜海皇","fans":6577176,"face":"https://i1.hdslb.com/bfs/face/cd5ddc34ec4d00f60e1a33d39ed4a47583c9c227.jpg","live":{"on":false,"title":"B站最搞笑直播间","online":0,"area":"王者荣耀","cover":"https://i0.hdslb.com/bfs/live/new_room_cover/92c26103059377cc792e24cbba1775917d2207ee.jpg"},"videos":[{"bvid":"BV1mC4q6QEMQ","title":"你在这画啥呢大哥？","cover":"https://i1.hdslb.com/bfs/archive/17aa05cd8817530d03576c3d4e11bc88d5df92dc.jpg","pubdate":1793963866,"play":1990775,"duration":"13:37"},{"bvid":"BV1t48i6xEL3","title":"吃完享福去了","cover":"https://i2.hdslb.com/bfs/archive/c66319cbc747b1774edbdc42b25b401640eb7c57.jpg","pubdate":1787371200,"play":2904684,"duration":"17:6"},{"bvid":"BV1hJWGzhE9c","title":"在花园生存100小时...（1）","cover":"https://i1.hdslb.com/bfs/archive/6b6a2696ff76197c3865522285f5d176aaeb7bc0.jpg","pubdate":1758510000,"play":10099759,"duration":"43:10"},{"bvid":"BV1TdcJecER3","title":"我是失败的Man！","cover":"https://i0.hdslb.com/bfs/archive/e11c4bf182eadcd99b0a431cc0cd9b9b42732cd7.jpg","pubdate":1736499600,"play":6068243,"duration":"22:57"}]},{"key":"xiaoao","name":"小傲想睡觉","char":"傲","mid":446430908,"room":1987062407,"role":"美食区","weibo":"小傲睡着了","fans":4855191,"face":"https://i2.hdslb.com/bfs/face/ff50c7ace4ffc66eac2bafcca8b91ca29cd80ad5.jpg","live":{"on":false,"title":"小傲小气开播师徒杯","online":0,"area":"无畏契约","cover":"https://i0.hdslb.com/bfs/live/83c651127823a71410572570bd1ac9b5e77d886a.jpg"},"videos":[{"bvid":"BV1611jz1E5P","title":"这个视频太解压了…","cover":"https://i0.hdslb.com/bfs/archive/67c0a841bc71f2c5a7286c753423abf1460ecb53.jpg","pubdate":1795699580,"play":844656,"duration":"10:16"},{"bvid":"BV1Zxxv6aEr3","title":"吃这些妈妈再也不打我了","cover":"https://i1.hdslb.com/bfs/archive/0fb7a17fee269e25ebf30c1b054f5413ccfa16f2.jpg","pubdate":1793350800,"play":777386,"duration":"14:32"},{"bvid":"BV1Rna36gEj9","title":"从今往后，我只吃小孩菜","cover":"https://i0.hdslb.com/bfs/archive/9c27de48f75e5f00596e04df2ef313436b4aae31.jpg","pubdate":1791000000,"play":5743762,"duration":"11:6"},{"bvid":"BV1d18i6GEob","title":"我要超过杜海皇","cover":"https://i2.hdslb.com/bfs/archive/67b538ef920932201282b120cb59bb43bd32eee1.jpg","pubdate":1787371200,"play":2572499,"duration":"17:46"}]},{"key":"xiaoyang","name":"小杨Johnson","char":"杨","mid":3178005,"room":5422028,"role":"杂谈区","weibo":"小杨Johnson","fans":2387497,"face":"https://i0.hdslb.com/bfs/face/d92e258f177254ff9307630e5c373a350fe186e7.jpg","live":{"on":false,"title":"抽象主播！欢迎来到《杨声器》","online":0,"area":"生活杂谈","cover":"https://i0.hdslb.com/bfs/live/new_room_cover/ba1d8495c3a5a371aaa2a4983cb2051af0e927a6.jpg"},"videos":[{"bvid":"BV1ZwxR6SE89","title":"早知道就想好再买了…","cover":"https://i2.hdslb.com/bfs/archive/734e4293e97105e1cfd9ad5f296b3ec2918e39f8.jpg","pubdate":1793788570,"play":1626605,"duration":"10:17"},{"bvid":"BV1Suxj6hEgN","title":"我们之中隐藏了一个大盗！！！","cover":"https://i0.hdslb.com/bfs/archive/7f6637e963e8e565e4f7fffa82662075f7980ef2.jpg","pubdate":1793178000,"play":915783,"duration":"12:57"},{"bvid":"BV1GBni61Enr","title":"本视频非人类含量过高了...","cover":"https://i1.hdslb.com/bfs/archive/1926d7a5983b7acabb2dfe947bcf2a2c6da88c7e.jpg","pubdate":1792573200,"play":1258031,"duration":"15:19"},{"bvid":"BV1JFaN6hEL9","title":"《小杨有约30#》：杨迪","cover":"https://i0.hdslb.com/bfs/archive/dde639d8ad90db845348ea55396e69293c7b603a.jpg","pubdate":1790308800,"play":4025551,"duration":"15:14"}]},{"key":"xiaokan","name":"小砍丶","char":"砍","mid":3946987,"room":126637,"role":"游戏区","weibo":"小砍丶","fans":3173422,"face":"https://i1.hdslb.com/bfs/face/16822691d65d92ff970719c6644fdb7615df5d0b.jpg","live":{"on":false,"title":"游戏king的日常操作和你想的不太一样","online":0,"area":"生活杂谈","cover":"https://i0.hdslb.com/bfs/live/new_room_cover/0852638803cd450d6203c88c78a8b32e5e531d72.jpg"},"videos":[{"bvid":"BV1vcnb6oEen","title":"钓上来一条给200，我要钓光整个鱼塘！","cover":"https://i2.hdslb.com/bfs/archive/3f8f0710a74842d68bd373742af373dfb51c364b.jpg","pubdate":1792749253,"play":680621,"duration":"11:45"},{"bvid":"BV1j4t36aEYR","title":"今天穿这身出门，有感觉吗？","cover":"https://i1.hdslb.com/bfs/archive/befda1dc4274cf964883a0b6144251fb93724ca3.jpg","pubdate":1788258886,"play":651623,"duration":"9:16"},{"bvid":"BV1hi8c6aE3s","title":"我又办比赛了（3）！","cover":"https://i2.hdslb.com/bfs/archive/3e47d3935dcecddb25ffa1164c33f3550eeed3c2.jpg","pubdate":1787302800,"play":2232574,"duration":"20:23"},{"bvid":"BV1hRgH63ECn","title":"脑雾好了！","cover":"https://i0.hdslb.com/bfs/archive/6b4cfdacb0e0d424ff30439253c899935d5425e1.jpg","pubdate":1786698000,"play":1980883,"duration":"28:0"}]},{"key":"pangdi","name":"Q胖迪Q","char":"胖","mid":244235700,"room":7297301,"role":"汽车区","weibo":"Q胖迪Q","fans":1698417,"face":"https://i0.hdslb.com/bfs/face/e0bc95d4ab5af838aa9406f9c66f62d2667d5f3c.jpg","live":{"on":false,"title":"我是帅小伙","online":0,"area":"颜值","cover":"https://i0.hdslb.com/bfs/live/new_room_cover/bb99f9dacff09207521e7c3067e4de027a9ac603.jpg"},"videos":[{"bvid":"BV1YX4B6vEJN","title":"挑战香港0元住宿，这环境你能接受吗？","cover":"https://i2.hdslb.com/bfs/archive/fbc02ffd586f9df5d3f440b9737f4cd4fd49c790.jpg","pubdate":1794024000,"play":176136,"duration":""},{"bvid":"BV1QjYF6TEXW","title":"小潮team辩论赛4","cover":"https://i2.hdslb.com/bfs/archive/f3470d7c7fb197138928e6008f5dc4e1a6c3648f.jpg","pubdate":1790913600,"play":2160024,"duration":""},{"bvid":"BV1Jd8c6UErC","title":"七年后，我又回到了川西","cover":"https://i1.hdslb.com/bfs/archive/9572d30e6e61c3102aaff09de0fa8d38d07d1e32.jpg","pubdate":1787222268,"play":619916,"duration":""},{"bvid":"BV1si316vEss","title":"来都来了…","cover":"https://i1.hdslb.com/bfs/archive/f2e4ea09bba6f1343dd1d53b47f7b54bd4c9d684.jpg","pubdate":1785384000,"play":609321,"duration":""}]}]}</script>
+<script>
+(function(){
+"use strict";
+
+var CLS = ["c1","c2","c3","c4","c5","c6","c7"];
+
+function escapeHtml(s){
+  var out=String(s==null?"":s);
+  out=out.split("&").join("&amp;");
+  out=out.split("<").join("&lt;");
+  out=out.split(">").join("&gt;");
+  out=out.split(String.fromCharCode(34)).join("&quot;");
+  out=out.split(String.fromCharCode(39)).join("&#x27;");
+  return out;
+}
+function sanitizeHtml(html){
+  var doc=new DOMParser().parseFromString(String(html),"text/html");
+  var nodes=doc.body.querySelectorAll("*");
+  for(var i=0;i<nodes.length;i++){
+    var el=nodes[i];
+    var names=el.getAttributeNames?el.getAttributeNames():[];
+    for(var j=0;j<names.length;j++){
+      var n=names[j].toLowerCase();
+      if(n.indexOf("on")===0||n==="style"||n==="srcdoc"){ el.removeAttribute(names[j]); }
+      if(n==="href"||n==="src"){
+        var v=(el.getAttribute(names[j])||"").toLowerCase().trim();
+        if(v.indexOf("javascript:")===0) el.removeAttribute(names[j]);
+      }
+    }
+  }
+  var bad=doc.body.querySelectorAll("script,iframe,object,embed");
+  for(var k=0;k<bad.length;k++){ if(bad[k].parentNode) bad[k].parentNode.removeChild(bad[k]); }
+  return doc.body.innerHTML;
+}
+function pad2(n){ return String(n).padStart(2,"0"); }
+function clock(ts){ var d=new Date(ts); return pad2(d.getHours())+":"+pad2(d.getMinutes()); }
+function wan(n){
+  if(!n) return "0";
+  if(n>=100000000) return (n/100000000).toFixed(1)+"亿";
+  if(n>=10000) return (n/10000).toFixed(1)+"w";
+  return String(n);
+}
+function md(ts){
+  if(!ts) return "";
+  var d=new Date(ts*1000);
+  return pad2(d.getMonth()+1)+"-"+pad2(d.getDate());
+}
+
+var SEED = {team:[],updated:0};
+try{ SEED = JSON.parse(document.getElementById("seed-data").textContent); }catch(e){}
+var TEAM = (SEED.team||[]).map(function(m,i){
+  m.cls = CLS[i%7];
+  m.liveState = -1;
+  return m;
+});
+
+function weiboUrl(w){ return "https://s.weibo.com/user?q=" + encodeURIComponent(w||""); }
+function spaceUrl(m){ return "https://space.bilibili.com/" + m.mid + "/video"; }
+function roomUrl(m){ return "https://live.bilibili.com/" + m.room; }
+
+function renderTeam(){
+  var html = TEAM.map(function(m){
+    var live = m.liveState === 1;
+    var latest = (m.videos && m.videos[0]) ? m.videos[0].title : "暂无新投稿";
+    return '<article class="member '+m.cls+(live?" is-live":"")+(m.key==="xiaochao"?" is-lead":"")+'" data-key="'+escapeHtml(m.key)+'">'
+      + '<a class="live-badge'+(live?" show":"")+'" href="'+escapeHtml(roomUrl(m))+'" target="_blank" rel="noopener" title="正在直播，点击进入直播间">LIVE</a>'
+      + '<a class="m-hit" href="'+escapeHtml(spaceUrl(m))+'" target="_blank" rel="noopener" title="打开 B 站空间">'
+        + '<span class="avatar">'+escapeHtml(m.char || m.name.slice(0,1))+'</span>'
+        + '<span class="m-top">'
+          + '<span class="m-line"><span class="m-name">'+escapeHtml(m.name)+'</span>'
+            + '<span class="m-role">'+escapeHtml(m.role)+'</span></span>'
+          + '<span class="m-sub"><span class="m-fans">'+escapeHtml(wan(m.fans))+' 粉丝</span>'
+            + '<span class="m-dot">·</span>'
+            + '<span class="m-latest" title="'+escapeHtml(latest)+'">最新 '+escapeHtml(latest)+'</span></span>'
+        + '</span>'
+      + '</a>'
+      + '<div class="m-btns">'
+        + '<a class="btn" href="'+escapeHtml(spaceUrl(m))+'" target="_blank" rel="noopener">▶ 看视频</a>'
+        + '<a class="btn" href="'+escapeHtml(weiboUrl(m.weibo))+'" target="_blank" rel="noopener">◎ 看微博</a>'
+      + '</div>'
+    + '</article>';
+  }).join("");
+  document.getElementById("teamGrid").innerHTML = sanitizeHtml(html);
+  var vTotal = TEAM.reduce(function(a,m){ return a + ((m.videos||[]).length); },0);
+  var tv = document.getElementById("tabVideo");
+  tv.textContent = String(vTotal);
+  tv.classList.toggle("zero", vTotal === 0);
+}
+
+function renderLive(){
+  var html = TEAM.map(function(m){
+    var st = m.liveState, live = st === 1, pill, title;
+    if(st === 1){ pill = '<span class="pill on">直播中</span>'; }
+    else if(st === -2){ pill = '<span class="pill mute" title="这次没能拿到开播状态，先按未开播显示；点右侧进直播间可直接确认">未开播</span>'; }
+    else if(st === 0){ pill = '<span class="pill off">未开播</span>'; }
+    else { pill = '<span class="pill check">检测中</span>'; }
+    title = (m.live && m.live.title) || "点右侧进直播间看看";
+    return '<div class="lrow '+m.cls+(live?" is-live":"")+'" data-key="'+escapeHtml(m.key)+'">'
+      + '<span class="avatar">'+escapeHtml(m.char || m.name.slice(0,1))+'</span>'
+      + '<div class="l-mid">'
+        + '<div class="l-name">'+escapeHtml(m.name)+pill+'</div>'
+        + '<div class="l-title" title="'+escapeHtml(title)+'">'+escapeHtml(title)+'</div>'
+      + '</div>'
+      + '<a class="l-go '+(live?"go":"idle")+'" href="'+escapeHtml(roomUrl(m))+'" target="_blank" rel="noopener">'
+        + (live ? "直播中 · 进" : "进直播间") + '</a>'
+    + '</div>';
+  }).join("");
+  document.getElementById("liveList").innerHTML = sanitizeHtml(html);
+  var liveN = TEAM.filter(function(m){ return m.liveState===1; }).length;
+  var tl = document.getElementById("tabLive");
+  tl.textContent = String(liveN);
+  tl.classList.toggle("hot", liveN > 0);
+}
+
+function syncBadges(){
+  var live = TEAM.filter(function(m){ return m.liveState===1; }).map(function(m){ return m.key; });
+  var cards = document.querySelectorAll(".member");
+  for(var i=0;i<cards.length;i++){
+    var on = live.indexOf(cards[i].getAttribute("data-key")) !== -1;
+    cards[i].classList.toggle("is-live", on);
+    var b = cards[i].querySelector(".live-badge");
+    if(b) b.classList.toggle("show", on);
+  }
+}
+
+function renderVideo(){
+  var blocks = TEAM.map(function(m){
+    var vs = (m.videos||[]);
+    var head = '<div class="vg-head"><span class="avatar">'+escapeHtml(m.char || m.name.slice(0,1))+'</span>'
+      + '<span class="vg-name">'+escapeHtml(m.name)+'</span>'
+      + '<a class="vg-more" href="'+escapeHtml(spaceUrl(m))+'" target="_blank" rel="noopener">去空间看 →</a></div>';
+    if(!vs.length){
+      return '<div class="vgroup">'+head+'<div class="v-meta">这一轮没取到投稿，点右上角去空间看全部。</div></div>';
+    }
+    var cards = vs.map(function(v){
+      return '<article class="vcard">'
+        + '<a class="v-cover" href="https://www.bilibili.com/video/'+escapeHtml(v.bvid)+'" target="_blank" rel="noopener">'
+          + '<img src="'+escapeHtml(v.cover)+'" alt="" referrerpolicy="no-referrer">'
+          + (v.duration ? '<span class="v-dur">'+escapeHtml(v.duration)+'</span>' : '')
+        + '</a>'
+        + '<a class="v-title" href="https://www.bilibili.com/video/'+escapeHtml(v.bvid)+'" target="_blank" rel="noopener">'+escapeHtml(v.title)+'</a>'
+        + '<div class="v-meta">'+escapeHtml(md(v.pubdate))+' · '+escapeHtml(wan(v.play))+' 播放</div>'
+      + '</article>';
+    }).join("");
+    return '<div class="vgroup">'+head+'<div class="vgrid">'+cards+'</div></div>';
+  }).join("");
+  document.getElementById("videoBlocks").innerHTML = sanitizeHtml(blocks);
+}
+
+function renderWeibo(){
+  var rows = TEAM.map(function(m){
+    return '<div class="wrow '+m.cls+'">'
+      + '<span class="avatar">'+escapeHtml(m.char || m.name.slice(0,1))+'</span>'
+      + '<div class="w-mid">'
+        + '<div class="w-name">'+escapeHtml(m.name)+'</div>'
+        + '<div class="w-handle">@'+escapeHtml(m.weibo||m.name)+'</div>'
+      + '</div>'
+      + '<a class="l-go" href="'+escapeHtml(weiboUrl(m.weibo))+'" target="_blank" rel="noopener">打开微博</a>'
+    + '</div>';
+  }).join("");
+  document.getElementById("weiboList").innerHTML = sanitizeHtml(rows);
+}
+
+/* 页面由 Flask 提供时用同源地址；直接双击 HTML 时连本机 5000 端口 */
+/* GitHub Pages 静态版：数据来自同目录 JSON */
+var statDot = document.getElementById("statDot");
+var statText = document.getElementById("statText");
+var statTime = document.getElementById("statTime");
+var busy = false;
+
+function setStat(kind, text){
+  statDot.className = "sdot" + (kind ? " " + kind : "");
+  statText.innerHTML = sanitizeHtml(text);
+}
+function getJSON(url, ms){
+  return new Promise(function(resolve, reject){
+    var ctl = window.AbortController ? new AbortController() : null;
+    var to = setTimeout(function(){ if(ctl) ctl.abort(); reject(new Error("timeout")); }, ms);
+    fetch(url, { signal: ctl ? ctl.signal : undefined, credentials: "omit", referrerPolicy: "no-referrer" })
+      .then(function(r){ if(!r.ok) throw new Error("http " + r.status); return r.json(); })
+      .then(function(j){ clearTimeout(to); resolve(j); })
+      .catch(function(e){ clearTimeout(to); reject(e); });
+  });
+}
+function updateFootTime(){
+  var el = document.getElementById("footTime");
+  if(el) el.textContent = new Date().toLocaleString("zh-CN", { hour12:false });
+}
+
+function applyLive(payload){
+  var map = {};
+  (payload.items||[]).forEach(function(x){ map[String(x.mid)] = x; });
+  var liveN = 0;
+  TEAM.forEach(function(m){
+    var row = map[String(m.mid)];
+    if(!row || row.live_status < 0){ m.liveState = -2; return; }
+    var on = row.live_status === 1;
+    m.liveState = on ? 1 : 0;
+    m.live = m.live || {};
+    m.live.on = on;
+    m.live.title = row.title || m.live.title || "";
+    m.live.online = row.online || 0;
+    m.live.area = row.area || m.live.area || "";
+    m.live.cover = row.cover || m.live.cover || "";
+    if(on) liveN++;
+  });
+  return liveN;
+}
+
+function detectAll(manual){
+  if(busy) return;
+  busy = true;
+  setStat("busy", "正在加载最新快照…");
+  var url = "live_status.json?t=" + Date.now();
+  getJSON(url, 12000).then(function(j){
+    if(!j || !j.ok) throw new Error((j && j.error) || "接口返回异常");
+    var liveN = applyLive(j);
+    renderLive();
+    syncBadges();
+    statTime.textContent = clock(Date.now());
+    updateFootTime();
+    if(liveN > 0){
+      setStat("", '快照 · <b class="stat-live">' + liveN + " 人正在直播</b>");
+      if(manual) toast("有 " + liveN + " 人在播，红点已经亮了");
+    }else{
+      setStat("", "快照 · " + TEAM.length + " 人都没开播，蹲着");
+      if(manual) toast("刷了一遍，暂时没人开播");
+    }
+  }).catch(function(err){
+    statTime.textContent = clock(Date.now());
+    TEAM.forEach(function(m){ m.liveState = -2; });
+    renderLive();
+    syncBadges();
+    setStat("err", "快照加载失败 · 请刷新页面");
+    if(manual) toast("快照加载失败：" + (err && err.message ? err.message : "未知错误"));
+  }).then(function(){ busy = false; });
+}
+
+var videosBusy = false;
+function loadVideos(manual){
+  if(videosBusy) return;
+  videosBusy = true;
+  var url = "latest_videos.json?t=" + Date.now();
+  getJSON(url, 30000).then(function(j){
+    if(!j || !j.ok) throw new Error((j && j.error) || "视频接口返回异常");
+    var map = {};
+    (j.items||[]).forEach(function(x){ map[String(x.mid)] = x; });
+    var count = 0;
+    TEAM.forEach(function(m){
+      var row = map[String(m.mid)];
+      if(row && row.videos && row.videos.length){
+        m.videos = row.videos;
+        count += row.videos.length;
+      }
+    });
+    renderVideo();
+    renderTeam();
+    updateFootTime();
+    if(manual) toast("投稿已更新，共 " + count + " 条");
+  }).catch(function(err){
+    if(manual) toast("投稿快照加载失败：" + (err && err.message ? err.message : "未知错误"));
+    console.warn("latest_videos failed", err);
+  }).then(function(){ videosBusy = false; });
+}
+
+function switchTab(name){
+  var tabs = document.querySelectorAll(".tab");
+  for(var i=0;i<tabs.length;i++){ tabs[i].classList.toggle("on", tabs[i].getAttribute("data-tab") === name); }
+  var panes = document.querySelectorAll(".pane");
+  for(var j=0;j<panes.length;j++){ panes[j].classList.toggle("show", panes[j].getAttribute("data-pane") === name); }
+  if(name === "live") renderLive();
+  if(name === "video"){ renderVideo(); loadVideos(false); }
+  if(name === "weibo") renderWeibo();
+}
+
+var toastTimer = null;
+function toast(msg){
+  var el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2600);
+}
+
+document.getElementById("tabs").addEventListener("click", function(e){
+  var t = e.target.closest ? e.target.closest(".tab") : null;
+  if(!t) return;
+  switchTab(t.getAttribute("data-tab"));
+});
+document.getElementById("btnRefresh").addEventListener("click", function(){ detectAll(true); });
+
+renderTeam();
+renderLive();
+renderVideo();
+renderWeibo();
+detectAll(false);
+loadVideos(false);
+setInterval(function(){ if(document.hidden) return; detectAll(false); }, 300000);
+setInterval(function(){ if(document.hidden) return; loadVideos(false); }, 600000);
+document.addEventListener("visibilitychange", function(){ if(!document.hidden) detectAll(false); });
+})();
+</script>
+</body>
+</html>

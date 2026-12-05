@@ -1,0 +1,281 @@
+{
+  "ok": true,
+  "updated_at": "2026-12-05 16:38:47",
+  "limit": 4,
+  "items": [
+    {
+      "key": "xiaochao",
+      "name": "小潮院长",
+      "mid": 5970160,
+      "videos": [
+        {
+          "bvid": "BV1ZVxf6ZENs",
+          "title": "你在瞎说什么东西啊……",
+          "cover": "https://i0.hdslb.com/bfs/archive/3710cdb36c19165f55a2d7b58810952872fc48ef.jpg",
+          "pubdate": 1793871000,
+          "play": 8431712,
+          "duration": "27:14"
+        },
+        {
+          "bvid": "BV15YxH6nEku",
+          "title": "超级大烂活",
+          "cover": "https://i1.hdslb.com/bfs/archive/73e1875ff7458cfaf25c3e58c10c8168bb424c60.jpg",
+          "pubdate": 1793505600,
+          "play": 10170967,
+          "duration": "8:54"
+        },
+        {
+          "bvid": "BV1BJao6BE71",
+          "title": "惊惊惊惊惊惊惊惊了",
+          "cover": "https://i1.hdslb.com/bfs/archive/05fb3469983c0edc80614fb730cb559c1178bd57.jpg",
+          "pubdate": 1791172800,
+          "play": 7737284,
+          "duration": "23:59"
+        },
+        {
+          "bvid": "BV1t6ex66EKs",
+          "title": "烂烂烂烂烂烂活",
+          "cover": "https://i0.hdslb.com/bfs/archive/02275862de9ed4b5230c6d087e6a938a44043be8.jpg",
+          "pubdate": 1789538300,
+          "play": 16899903,
+          "duration": "6:44"
+        }
+      ]
+    },
+    {
+      "key": "gaosi",
+      "name": "高斯Goh",
+      "mid": 3913194,
+      "videos": [
+        {
+          "bvid": "BV1GSkWzLECs",
+          "title": "咱今天一定要死一个吗？",
+          "cover": "https://i1.hdslb.com/bfs/archive/4d5605196f6d9ca0a2a62c1615f2cd95c69add89.jpg",
+          "pubdate": 1796443200,
+          "play": 181276,
+          "duration": "9:51"
+        },
+        {
+          "bvid": "BV1TnxT6AEes",
+          "title": "00后人均有3000元？！！！",
+          "cover": "https://i2.hdslb.com/bfs/archive/5e260a0901853cfaa39bf0de7588bb668956a3b4.jpg",
+          "pubdate": 1793095209,
+          "play": 1615586,
+          "duration": "9:17"
+        },
+        {
+          "bvid": "BV1BJao6BE71",
+          "title": "惊惊惊惊惊惊惊惊了",
+          "cover": "https://i1.hdslb.com/bfs/archive/05fb3469983c0edc80614fb730cb559c1178bd57.jpg",
+          "pubdate": 1791172800,
+          "play": 7737284,
+          "duration": "23:59"
+        },
+        {
+          "bvid": "BV14Fao6HEoL",
+          "title": "小潮team的欢迎仪式！",
+          "cover": "https://i1.hdslb.com/bfs/archive/7e4f5c842d139a61a16df706fb7e66243d3a3aad.jpg",
+          "pubdate": 1790742445,
+          "play": 2519588,
+          "duration": "8:06"
+        }
+      ]
+    },
+    {
+      "key": "haihuang",
+      "name": "杜海皇",
+      "mid": 178029850,
+      "videos": [
+        {
+          "bvid": "BV1mC4q6QEMQ",
+          "title": "你在这画啥呢大哥？",
+          "cover": "https://i1.hdslb.com/bfs/archive/17aa05cd8817530d03576c3d4e11bc88d5df92dc.jpg",
+          "pubdate": 1793963866,
+          "play": 2020433,
+          "duration": "13:37"
+        },
+        {
+          "bvid": "BV1ZwxR6SE89",
+          "title": "早知道就想好再买了…",
+          "cover": "https://i2.hdslb.com/bfs/archive/734e4293e97105e1cfd9ad5f296b3ec2918e39f8.jpg",
+          "pubdate": 1793788570,
+          "play": 1640971,
+          "duration": "10:17"
+        },
+        {
+          "bvid": "BV1BJao6BE71",
+          "title": "惊惊惊惊惊惊惊惊了",
+          "cover": "https://i1.hdslb.com/bfs/archive/05fb3469983c0edc80614fb730cb559c1178bd57.jpg",
+          "pubdate": 1791172800,
+          "play": 7737284,
+          "duration": "23:59"
+        },
+        {
+          "bvid": "BV1QjYF6TEXW",
+          "title": "小潮team辩论赛4",
+          "cover": "https://i2.hdslb.com/bfs/archive/f3470d7c7fb197138928e6008f5dc4e1a6c3648f.jpg",
+          "pubdate": 1790913600,
+          "play": 2170538,
+          "duration": "25:28"
+        }
+      ]
+    },
+    {
+      "key": "xiaoao",
+      "name": "小傲想睡觉",
+      "mid": 446430908,
+      "videos": [
+        {
+          "bvid": "BV1611jz1E5P",
+          "title": "这个视频太解压了…",
+          "cover": "https://i0.hdslb.com/bfs/archive/67c0a841bc71f2c5a7286c753423abf1460ecb53.jpg",
+          "pubdate": 1795699580,
+          "play": 928514,
+          "duration": "10:16"
+        },
+        {
+          "bvid": "BV1Zxxv6aEr3",
+          "title": "吃这些妈妈再也不打我了",
+          "cover": "https://i2.hdslb.com/bfs/archive/0fb7a17fee269e25ebf30c1b054f5413ccfa16f2.jpg",
+          "pubdate": 1793350800,
+          "play": 786178,
+          "duration": "14:32"
+        },
+        {
+          "bvid": "BV1Rna36gEj9",
+          "title": "从今往后，我只吃小孩菜",
+          "cover": "https://i1.hdslb.com/bfs/archive/9c27de48f75e5f00596e04df2ef313436b4aae31.jpg",
+          "pubdate": 1791000000,
+          "play": 5753544,
+          "duration": "11:06"
+        },
+        {
+          "bvid": "BV1d18i6GEob",
+          "title": "我要超过杜海皇",
+          "cover": "https://i0.hdslb.com/bfs/archive/67b538ef920932201282b120cb59bb43bd32eee1.jpg",
+          "pubdate": 1787371200,
+          "play": 2577482,
+          "duration": "17:46"
+        }
+      ]
+    },
+    {
+      "key": "xiaoyang",
+      "name": "小杨Johnson",
+      "mid": 3178005,
+      "videos": [
+        {
+          "bvid": "BV1AbkvzbEvk",
+          "title": "看封面 这舅是一个超级严谨的邀请！",
+          "cover": "https://i0.hdslb.com/bfs/archive/73a3bf99f39233bfef8c8ef6cded7e98c7d33782.jpg",
+          "pubdate": 1796270400,
+          "play": 210572,
+          "duration": "1:27"
+        },
+        {
+          "bvid": "BV1ZwxR6SE89",
+          "title": "早知道就想好再买了…",
+          "cover": "https://i2.hdslb.com/bfs/archive/734e4293e97105e1cfd9ad5f296b3ec2918e39f8.jpg",
+          "pubdate": 1793788570,
+          "play": 1640971,
+          "duration": "10:17"
+        },
+        {
+          "bvid": "BV1Suxj6hEgN",
+          "title": "我们之中隐藏了一个大盗！！！",
+          "cover": "https://i2.hdslb.com/bfs/archive/7f6637e963e8e565e4f7fffa82662075f7980ef2.jpg",
+          "pubdate": 1793178000,
+          "play": 927762,
+          "duration": "12:57"
+        },
+        {
+          "bvid": "BV1GBni61Enr",
+          "title": "本视频非人类含量过高了...",
+          "cover": "https://i2.hdslb.com/bfs/archive/1926d7a5983b7acabb2dfe947bcf2a2c6da88c7e.jpg",
+          "pubdate": 1792573200,
+          "play": 1262758,
+          "duration": "15:19"
+        }
+      ]
+    },
+    {
+      "key": "xiaokan",
+      "name": "小砍丶",
+      "mid": 3946987,
+      "videos": [
+        {
+          "bvid": "BV1vcnb6oEen",
+          "title": "钓上来一条给200，我要钓光整个鱼塘！",
+          "cover": "https://i2.hdslb.com/bfs/archive/3f8f0710a74842d68bd373742af373dfb51c364b.jpg",
+          "pubdate": 1792749253,
+          "play": 687169,
+          "duration": "11:45"
+        },
+        {
+          "bvid": "BV1j4t36aEYR",
+          "title": "今天穿这身出门，有感觉吗？",
+          "cover": "https://i1.hdslb.com/bfs/archive/befda1dc4274cf964883a0b6144251fb93724ca3.jpg",
+          "pubdate": 1788258886,
+          "play": 652969,
+          "duration": "9:16"
+        },
+        {
+          "bvid": "BV1hi8c6aE3s",
+          "title": "我又办比赛了（3）！",
+          "cover": "https://i2.hdslb.com/bfs/archive/3e47d3935dcecddb25ffa1164c33f3550eeed3c2.jpg",
+          "pubdate": 1787302800,
+          "play": 2236187,
+          "duration": "20:23"
+        },
+        {
+          "bvid": "BV1hRgH63ECn",
+          "title": "脑雾好了！",
+          "cover": "https://i1.hdslb.com/bfs/archive/6b4cfdacb0e0d424ff30439253c899935d5425e1.jpg",
+          "pubdate": 1786698000,
+          "play": 1984442,
+          "duration": "28:00"
+        }
+      ]
+    },
+    {
+      "key": "pangdi",
+      "name": "Q胖迪Q",
+      "mid": 244235700,
+      "videos": [
+        {
+          "bvid": "BV1YX4B6vEJN",
+          "title": "挑战香港0元住宿，这环境你能接受吗？",
+          "cover": "https://i2.hdslb.com/bfs/archive/fbc02ffd586f9df5d3f440b9737f4cd4fd49c790.jpg",
+          "pubdate": 1794024000,
+          "play": 180058,
+          "duration": "13:20"
+        },
+        {
+          "bvid": "BV1QjYF6TEXW",
+          "title": "小潮team辩论赛4",
+          "cover": "https://i2.hdslb.com/bfs/archive/f3470d7c7fb197138928e6008f5dc4e1a6c3648f.jpg",
+          "pubdate": 1790913600,
+          "play": 2170538,
+          "duration": "25:28"
+        },
+        {
+          "bvid": "BV1Jd8c6UErC",
+          "title": "七年后，我又回到了川西",
+          "cover": "https://i1.hdslb.com/bfs/archive/9572d30e6e61c3102aaff09de0fa8d38d07d1e32.jpg",
+          "pubdate": 1787222268,
+          "play": 621497,
+          "duration": "40:34"
+        },
+        {
+          "bvid": "BV1si316vEss",
+          "title": "来都来了…",
+          "cover": "https://i1.hdslb.com/bfs/archive/f2e4ea09bba6f1343dd1d53b47f7b54bd4c9d684.jpg",
+          "pubdate": 1785384000,
+          "play": 609894,
+          "duration": "14:34"
+        }
+      ]
+    }
+  ],
+  "errors": {}
+}
