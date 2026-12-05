@@ -12,3 +12,4 @@ _wheels2/
 config.local.json
 .env
 *.log
+_shots/
