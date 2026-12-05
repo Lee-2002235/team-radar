@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>私人资讯雷达 · 本地版</title>
+  <style>
+    :root {
+      --bg: #0a0e13;
+      --panel: #111821;
+      --panel-2: #16202b;
+      --line: #223040;
+      --text: #e8eef6;
+      --muted: #8b9bb0;
+      --accent: #57c7ff;
+      --warm: #ffb454;
+      --green: #58d68d;
+      --red: #ff7b72;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 600px at 85% -10%, rgba(87, 199, 255, 0.12), transparent 60%),
+        radial-gradient(900px 500px at -10% 110%, rgba(255, 180, 84, 0.08), transparent 55%),
+        var(--bg);
+      font-family: "Segoe UI", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 34px clamp(18px, 4vw, 54px) 18px;
+      border-bottom: 1px solid rgba(34, 48, 64, 0.7);
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(24px, 3.4vw, 38px);
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status {
+      font-size: 12px;
+      color: var(--muted);
+      padding: 7px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(17, 24, 33, 0.8);
+      white-space: nowrap;
+    }
+
+    .status.ok { color: var(--green); border-color: rgba(88, 214, 141, 0.35); }
+    .status.error { color: var(--red); border-color: rgba(255, 123, 114, 0.35); }
+
+    button {
+      appearance: none;
+      border: 1px solid rgba(87, 199, 255, 0.45);
+      background: rgba(87, 199, 255, 0.12);
+      color: var(--accent);
+      font: inherit;
+      font-size: 13px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    button:hover { background: rgba(87, 199, 255, 0.2); }
+    button:active { transform: translateY(1px); }
+    button:disabled { opacity: 0.5; cursor: wait; }
+
+    main {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1.1fr;
+      gap: 18px;
+      padding: 22px clamp(18px, 4vw, 54px) 30px;
+      align-items: start;
+    }
+
+    @media (max-width: 1120px) {
+      main { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: linear-gradient(180deg, rgba(22, 32, 43, 0.92), rgba(17, 24, 33, 0.92));
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.22);
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 16px 18px 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .panel-head h2 {
+      margin: 0;
+      font-size: 16px;
+      letter-spacing: 0.04em;
+    }
+
+    .panel-head span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* 新闻 */
+    #news-list {
+      list-style: none;
+      margin: 0;
+      padding: 6px 18px 14px;
+      counter-reset: news;
+    }
+
+    #news-list li {
+      display: flex;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px dashed rgba(34, 48, 64, 0.8);
+    }
+
+    #news-list li:last-child { border-bottom: 0; }
+
+    #news-list .idx {
+      font-family: "Cascadia Mono", Consolas, monospace;
+      font-size: 11px;
+      color: var(--accent);
+      padding-top: 3px;
+      min-width: 20px;
+    }
+
+    #news-list a {
+      font-size: 14px;
+      line-height: 1.55;
+      font-weight: 500;
+    }
+
+    #news-list a:hover { color: var(--accent); }
+
+    #news-list p {
+      margin: 5px 0 0;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* 夜读 */
+    #night-list {
+      display: grid;
+      gap: 10px;
+      padding: 14px;
+    }
+
+    .night-card {
+      display: block;
+      padding: 14px;
+      border: 1px solid rgba(34, 48, 64, 0.85);
+      border-radius: 10px;
+      background: rgba(10, 14, 19, 0.35);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .night-card:hover {
+      border-color: rgba(255, 180, 84, 0.5);
+      background: rgba(255, 180, 84, 0.06);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--warm);
+      border: 1px solid rgba(255, 180, 84, 0.35);
+      background: rgba(255, 180, 84, 0.08);
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .night-card h3 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      line-height: 1.5;
+      font-weight: 600;
+    }
+
+    .night-card p {
+      margin: 0;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.6;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* B站 */
+    #bili-list {
+      display: grid;
+      gap: 12px;
+      padding: 14px;
+    }
+
+    .bili-card {
+      display: flex;
+      gap: 12px;
+      padding: 10px;
+      border: 1px solid rgba(34, 48, 64, 0.85);
+      border-radius: 10px;
+      background: rgba(10, 14, 19, 0.35);
+      transition: border-color 0.15s ease;
+    }
+
+    .bili-card:hover { border-color: rgba(87, 199, 255, 0.45); }
+
+    .cover {
+      flex: 0 0 96px;
+      width: 96px;
+      height: 62px;
+      border-radius: 7px;
+      overflow: hidden;
+      background: #0a0e13;
+    }
+
+    .cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .bili-body { min-width: 0; }
+
+    .bili-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .avatar {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #57c7ff, #ffb454);
+      color: #07111a;
+      font-size: 10px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bili-title {
+      display: block;
+      font-size: 13px;
+      line-height: 1.45;
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    .bili-title:hover { color: var(--accent); }
+
+    .bili-body p {
+      margin: 5px 0 0;
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .empty {
+      padding: 18px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .empty code {
+      color: var(--warm);
+      background: rgba(255, 180, 84, 0.08);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    footer {
+      padding: 0 clamp(18px, 4vw, 54px) 34px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.9;
+    }
+
+    footer a { color: var(--accent); border-bottom: 1px dotted rgba(87, 199, 255, 0.4); }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <p class="eyebrow">PERSONAL RADAR / LOCAL API</p>
+      <h1>私人资讯雷达</h1>
+    </div>
+    <div class="actions">
+      <span id="status" class="status">连接中…</span>
+      <button id="refresh" type="button">刷新数据</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="panel-head">
+        <h2>今日要闻</h2>
+        <span id="news-meta"></span>
+      </div>
+      <ol id="news-list"><li class="empty">加载中…</li></ol>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>夜读推荐</h2>
+        <span>搜狗微信跳转</span>
+      </div>
+      <div id="night-list"><div class="empty">加载中…</div></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>B站更新</h2>
+        <span id="bili-meta"></span>
+      </div>
+      <div id="bili-list"><div class="empty">加载中…</div></div>
+    </section>
+  </main>
+
+  <footer>
+    数据来自本地后端 <a href="/api/all" target="_blank">/api/all</a> ·
+    接口文档 <a href="/" target="_blank">/</a> ·
+    这个页面只是验证用的演示页，确认数据通了之后，把同样的请求搬进你的 <code>news-radar.html</code> 即可。
+  </footer>
+
+  <script>
+    const API = location.origin;
+    const $ = (id) => document.getElementById(id);
+
+    function esc(value) {
+      return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+      }[ch]));
+    }
+
+    function setStatus(text, kind = "") {
+      const el = $("status");
+      el.textContent = text;
+      el.className = "status " + kind;
+    }
+
+    function renderNews(payload) {
+      const list = $("news-list");
+      const meta = $("news-meta");
+      if (!payload || !payload.ok) {
+        meta.textContent = "";
+        list.innerHTML = `<li class="empty">抓取失败：${esc(payload && payload.error)}<br>把 <code>?refresh=1</code> 加到地址后面重试。</li>`;
+        return;
+      }
+      meta.textContent = `${payload.items.length} 条 · ${payload.source}`;
+      list.innerHTML = payload.items.map((item, index) => `
+        <li>
+          <span class="idx">${String(index + 1).padStart(2, "0")}</span>
+          <div>
+            <a href="${esc(item.u)}" target="_blank" rel="noreferrer">${esc(item.t)}</a>
+            <p>${esc(item.s)} · ${esc(item.time)}</p>
+          </div>
+        </li>
+      `).join("");
+    }
+
+    function renderNight(payload) {
+      const box = $("night-list");
+      if (!payload || !payload.ok) {
+        box.innerHTML = `<div class="empty">夜读数据异常：${esc(payload && payload.error)}</div>`;
+        return;
+      }
+      box.innerHTML = payload.items.map((item) => `
+        <a class="night-card" href="${esc(item.u)}" target="_blank" rel="noreferrer">
+          <span class="tag">${esc(item.s)}</span>
+          <h3>${esc(item.t)}</h3>
+          <p>${esc(item.d)}</p>
+        </a>
+      `).join("");
+    }
+
+    function renderBili(payload) {
+      const box = $("bili-list");
+      const meta = $("bili-meta");
+      if (!payload || !payload.ok) {
+        const detail = payload && payload.errors
+          ? Object.entries(payload.errors).map(([name, err]) => `${name}: ${err}`).join("；")
+          : (payload && payload.error) || "未知错误";
+        meta.textContent = "未更新";
+        box.innerHTML = `<div class="empty">B站抓取失败：${esc(detail)}<br>${
+          payload && payload.hint ? esc(payload.hint) : "稍后再试，或在 config.json 里填入浏览器 Cookie。"
+        }</div>`;
+        return;
+      }
+      meta.textContent = `${payload.items.length} 位 UP 主`;
+      box.innerHTML = payload.items.map((item) => `
+        <article class="bili-card">
+          ${item.cover ? `
+            <div class="cover">
+              <img src="${esc(item.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" />
+            </div>` : ""}
+          <div class="bili-body">
+            <div class="bili-top">
+              <span class="avatar">${esc(String(item.name || "?").slice(0, 1))}</span>
+              <span>${esc(item.name)}</span>
+              <span>UID ${esc(item.uid)}</span>
+            </div>
+            <a class="bili-title" href="${esc(item.url)}" target="_blank" rel="noreferrer">${esc(item.title)}</a>
+            <p>${esc(item.d)}</p>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    async function load(force = false) {
+      const button = $("refresh");
+      button.disabled = true;
+      setStatus(force ? "正在重新抓取…" : "正在加载…", "");
+
+      try {
+        const response = await fetch(`${API}/api/all${force ? "?refresh=1" : ""}`);
+        const data = await response.json();
+        renderNews(data.news);
+        renderNight(data.night_read);
+        renderBili(data.bilibili);
+
+        const time = new Date().toLocaleTimeString("zh-CN", { hour12: false });
+        if (data.news.ok || data.bilibili.ok) {
+          setStatus(`已更新 · ${time}`, "ok");
+        } else {
+          setStatus("部分数据未更新", "error");
+        }
+      } catch (error) {
+        setStatus("后端未连接", "error");
+        $("news-list").innerHTML = `<li class="empty">请求失败：${esc(error.message)}<br>确认 <code>python app.py</code> 还在运行。</li>`;
+        $("night-list").innerHTML = `<div class="empty">—</div>`;
+        $("bili-list").innerHTML = `<div class="empty">—</div>`;
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    $("refresh").addEventListener("click", () => load(true));
+    load();
+  </script>
+</body>
+</html>

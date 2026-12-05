@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.tmp/
+.tmp2/
+.tmp3/
+.testlibs/
+_wheels/
+_wheels2/
+.edge-team/
+.venv/
+.idea/
+config.local.json
+.env
+*.log
